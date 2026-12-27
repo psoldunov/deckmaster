@@ -5,7 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"image/color"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"reflect"
 	"strconv"
@@ -82,8 +82,9 @@ func MergeDeckConfig(base, parent *DeckConfig) DeckConfig {
 	return DeckConfig{background, base.Parent, keys}
 }
 
-// LoadConfigFromFile loads a DeckConfig from a file while checking for circular
-// dependencies.
+// LoadConfigFromFile loads the DeckConfig at path, resolved against base, and
+// merges it into its parents. files holds the configs already loaded on the way
+// here: meeting one again is a circular reference and returns an error.
 func LoadConfigFromFile(base, path string, files []string) (DeckConfig, error) {
 	config := DeckConfig{}
 
@@ -92,15 +93,13 @@ func LoadConfigFromFile(base, path string, files []string) (DeckConfig, error) {
 		return config, err
 	}
 
-	// check for circular dependencies
 	for _, prev := range files {
-		// TODO: improve error message with actual file names
 		if prev == filename {
 			return config, errors.New("circular reference")
 		}
 	}
 
-	file, err := ioutil.ReadFile(filename)
+	file, err := os.ReadFile(filename)
 	if err != nil {
 		return config, err
 	}
@@ -127,7 +126,7 @@ func LoadConfig(path string) (DeckConfig, error) {
 	return LoadConfigFromFile(base, filename, []string{})
 }
 
-// Save writes config as json to filename.
+// Save writes the config as TOML to filename.
 func (c DeckConfig) Save(filename string) error {
 	var b bytes.Buffer
 	e := toml.NewEncoder(&b)
@@ -135,7 +134,7 @@ func (c DeckConfig) Save(filename string) error {
 		return err
 	}
 
-	return ioutil.WriteFile(filename, b.Bytes(), 0600)
+	return os.WriteFile(filename, b.Bytes(), 0600)
 }
 
 // ConfigValue tries to convert an interface{} to the desired type.

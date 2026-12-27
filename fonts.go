@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"image"
 	"image/color"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -87,13 +86,14 @@ func findFont(name string) (string, error) {
 	return findfont.Find(name)
 }
 
+// loadFont finds the font file called name, reads it and returns the parsed font.
 func loadFont(name string) (*truetype.Font, error) {
 	fontPath, err := findFont(name)
 	if err != nil {
 		return nil, err
 	}
 
-	ttf, err := ioutil.ReadFile(fontPath)
+	ttf, err := os.ReadFile(fontPath)
 	if err != nil {
 		return nil, err
 	}
