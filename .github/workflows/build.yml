@@ -5,25 +5,29 @@ jobs:
   build:
     strategy:
       matrix:
-        go-version: [~1.17, ^1]
+        go-version: [~1.26, ^1]
         os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     env:
       GO111MODULE: "on"
     steps:
       - name: Install Go
-        uses: actions/setup-go@v4
+        uses: actions/setup-go@v7
         with:
           go-version: ${{ matrix.go-version }}
 
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
 
       - name: Download Go modules
         run: go mod download
 
       - name: Build
         run: go build -v ./...
+
+      # the tests load Roboto when they start
+      - name: Install Roboto
+        run: sudo apt-get update && sudo apt-get install -y fonts-roboto-unhinted
 
       - name: Test
         run: go test ./...
