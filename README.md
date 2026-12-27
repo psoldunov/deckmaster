@@ -50,7 +50,7 @@ golangci-lint.
 
 ### From source
 
-Make sure you have a working Go environment (Go 1.17 or higher is required).
+Make sure you have a working Go environment (Go 1.26 or higher is required).
 See the [install instructions](https://golang.org/doc/install.html).
 
 To install deckmaster, simply run:

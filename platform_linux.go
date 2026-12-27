@@ -7,7 +7,7 @@ import (
 	"fmt"
 
 	"github.com/bendahl/uinput"
-	"github.com/godbus/dbus"
+	"github.com/godbus/dbus/v5"
 )
 
 // pasteKeys pastes the clipboard: ctrl-v.

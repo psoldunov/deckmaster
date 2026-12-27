@@ -5,7 +5,7 @@ import (
 	"embed"
 	"fmt"
 	"image"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -123,7 +123,7 @@ func (w *WeatherData) Fetch() {
 	}
 	defer resp.Body.Close() //nolint:errcheck
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		fmt.Fprintln(os.Stderr, "can't read weather data:", err)
 		return
