@@ -1,6 +1,9 @@
 name: lint
 on:
+  # only-new-issues has nothing to compare the first push of a branch with and
+  # reports every old issue, so branches are linted through their pull request.
   push:
+    branches: [master]
   pull_request:
 
 permissions:
